@@ -1,0 +1,4 @@
+@page
+@model LoginModel
+@{ViewData["Title"]="Staff login";}
+<section class="auth panel"><p class="eyebrow">MASTERton STORE</p><h1>Staff sign in</h1><p class="muted">Sign in to access the sales calculator and device offers.</p><form method="post"><div asp-validation-summary="All" class="validation"></div>@if(Model.Error is not null){<p class="validation">@Model.Error</p>}<label>Email / username</label><input asp-for="Email" type="email" autocomplete="username" required><label>Password</label><input asp-for="Password" type="password" autocomplete="current-password" required><label class="inline"><input asp-for="RememberMe"> Keep me signed in</label><button class="primary">Sign in</button></form><p class="muted tiny">First time? <a asp-page="/Setup">Set up the store administrator</a>.</p></section>

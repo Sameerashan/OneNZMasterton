@@ -1,0 +1,4 @@
+@page
+@model SetupModel
+@{ViewData["Title"]="First-time setup";}
+<section class="auth panel"><p class="eyebrow">FIRST-TIME SETUP</p><h1>Create store administrator</h1><p class="muted">This setup page is available only until the first account is created. Use a unique password and keep it private.</p>@if(Model.SetupNeeded){<form method="post"><div asp-validation-summary="All" class="validation"></div><label>Email / username</label><input asp-for="Email" type="email" required autocomplete="username"><label>Password</label><input asp-for="Password" type="password" required autocomplete="new-password"><label>Confirm password</label><input asp-for="ConfirmPassword" type="password" required autocomplete="new-password"><button class="primary">Create administrator</button></form>}else{<p>Administrator already exists. <a asp-page="/Login">Sign in</a>.</p>}</section>
